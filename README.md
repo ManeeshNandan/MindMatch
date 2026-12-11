@@ -4,7 +4,7 @@ A hidden-information, two-player color strategy game.
 
 [Play on GitHub Pages](https://maneeshnandan.github.io/MindMatch/)
 
-## Online private rooms (v0.5.0)
+## Online private rooms (v0.6.0)
 
 1. Open the game and select **Play online · Private room**.
 2. Create a private room and share the invitation link with your partner.
@@ -23,7 +23,7 @@ Players can use separate devices and networks. Keep the invitation private.
 
 ## Technology and limitations
 
-Static HTML, CSS and JavaScript, hosted on GitHub Pages. Online play uses PeerJS 1.5.5 via jsDelivr and the default public PeerJS signaling service, with WebRTC data channels. No dedicated application backend is required for this prototype. Availability depends on the external services and network conditions. Restrictive networks may need a TURN relay, which is not configured. Each peer stores its own board; opponents do not receive board contents or elimination counts. The protocol is trust-based, not cheat-proof. Refreshing or disconnecting ends the session; automatic reconnection is not implemented. Two-device testing is pending.
+Static HTML, CSS and JavaScript, hosted on GitHub Pages. Online play uses PeerJS 1.5.5 via jsDelivr and the default public PeerJS signaling service, with WebRTC data channels. No dedicated application backend is required for this prototype. Availability depends on the external services and network conditions. Restrictive networks may need a TURN relay, which is not configured. Each peer stores its own board; opponents do not receive board contents or elimination counts. The protocol is trust-based, not cheat-proof. Refreshing or closing the page ends the session. Transient ICE interruptions may recover while the existing data channel remains open; closed or failed channels require a new room. Two-device testing is pending.
 
 Local pass-and-play and random-guess AI remain available. Local privacy is visual only; developer tools can inspect state.
 
@@ -34,3 +34,7 @@ Responsive arcade theme, numbered candy slots, compact online arena, session sco
 ## v0.5.0 — Feedback
 
 Local Web Audio cues for online turns, selections, connection, own candy losses and match results; optional device vibration; reduced-motion-aware victory confetti. Settings persist locally. Audio may require a user gesture, and vibration is not supported on every browser (including many iOS browsers). No sound or haptic event communicates opponent progress. Actual device testing is pending.
+
+## v0.6.0 — Connection resilience
+
+Pause the match during transient ICE disconnections, preserve the local board and turn state in memory, resume on transport recovery, and retry PeerJS signaling connections. A 45-second recovery window and 30-second move acknowledgment timeout prevent indefinite waiting. Full closed-channel reconnection, page-refresh recovery and TURN relay support are not implemented. Two-device network interruption testing is pending.
