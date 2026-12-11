@@ -15,3 +15,4 @@ jobs:
           node-version: '22'
       - run: node tests/ai.test.cjs
       - run: node tests/regression.test.cjs
+      - run: node tests/online.test.cjs
