@@ -54,3 +54,9 @@ Install from a compatible browser or add to the home screen. The service worker 
 ## v0.9.1 — Electric Edition
 
 Default neon yellow (#F5FF00) and cobalt blue (#0864E8) visual theme, deeper blue for text contrast, redesigned home screen with online play first, compact arena and room controls. Switch to Midnight Arcade in Settings; preference is stored locally. Original candy colors and multiplayer protocol are unchanged. Apply the PWA update when no match is active.
+
+## v1.0.0-rc.1 — Release candidate
+
+Preserve completed results after a partner disconnects, block unavailable rematches, reset stale color selection, tolerate duplicate ready messages and avoid an unnecessary PWA update prompt on first activation. Automated Node regression checks cover JavaScript syntax, elimination invariants, AI strategy contracts and asset existence. Real two-phone, install and network recovery checks remain required before stable release.
+
+Run `node tests/ai.test.cjs` and `node tests/regression.test.cjs`.
