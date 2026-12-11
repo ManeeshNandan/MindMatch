@@ -60,3 +60,7 @@ Default neon yellow (#F5FF00) and cobalt blue (#0864E8) visual theme, deeper blu
 Preserve completed results after a partner disconnects, block unavailable rematches, reset stale color selection, tolerate duplicate ready messages and avoid an unnecessary PWA update prompt on first activation. Automated Node regression checks cover JavaScript syntax, elimination invariants, AI strategy contracts and asset existence. Real two-phone, install and network recovery checks remain required before stable release.
 
 Run `node tests/ai.test.cjs` and `node tests/regression.test.cjs`.
+
+## v1.0.0-rc.2
+
+Simulated two-peer protocol regression coverage for alternating turns, repeated-color elimination, missing colors, pause guards, result synchronization, rematches, stale messages and privacy of transmitted messages. Closed connections are cleaned up, completed scores retained, and late acknowledgments ignored. Run `node tests/online.test.cjs`. This is a VM simulation, not real WebRTC testing.
