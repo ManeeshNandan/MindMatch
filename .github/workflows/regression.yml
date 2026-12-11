@@ -31,3 +31,10 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node tests/browser.test.cjs
           node tests/offline.test.cjs
+          node tests/screenshots.cjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mindmatch-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
