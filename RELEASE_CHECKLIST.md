@@ -1,4 +1,4 @@
-# Release qualification — MindMatch RC.3
+# Release qualification — MindMatch v1.0.0
 
 ## Manual two-device checks
 
@@ -19,3 +19,14 @@ Room links are bearer invitations, not authenticated identities. Share only with
 ## Release gate
 
 All automated checks must pass on the release commit; Pages deployment must succeed; manual device checks must be recorded. Do not label the candidate stable until these gates are met.
+
+## Recorded qualification
+
+- RC.8 regression test job: passed (run 48856246177).
+- RC.8 Chromium/WebKit and offline browser job: passed.
+- RC.8 Pages deployment: passed (run 48856245150).
+- RC.8 screenshot publication: passed; five PNG files verified in the repository.
+- Physical gameplay: confirmed working by the owner on December 12, 2026 (IST). Exact device/network combinations and individual manual cases were not specified.
+- Physical installed PWA testing: not separately confirmed.
+
+For v1.0.0 the same game logic is retained. The release workflow gates tagging on successful tests and deployment. Remaining manual compatibility cases are documented limitations, not verified passes.

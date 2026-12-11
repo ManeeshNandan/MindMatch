@@ -4,7 +4,7 @@
 
 [![Play now](https://img.shields.io/badge/PLAY_NOW-0864E8?style=for-the-badge&logo=gamepad&logoColor=F5FF00)](https://maneeshnandan.github.io/MindMatch/)
 [![Regression checks](https://github.com/ManeeshNandan/MindMatch/actions/workflows/regression.yml/badge.svg)](https://github.com/ManeeshNandan/MindMatch/actions/workflows/regression.yml)
-![Version](https://img.shields.io/badge/version-1.0.0--rc.8-103E92)
+![Version](https://img.shields.io/badge/version-1.0.0-103E92)
 
 **A private color duel. Read the pattern. Trust your instinct. Outsmart your partner.**
 
@@ -95,7 +95,7 @@ The CI workflow also runs Chromium and WebKit mobile smoke tests, offline Chromi
 
 ## Release status
 
-**v1.0.0-rc.8** — RC.7 Node and browser jobs passed, including offline qualification and screenshot generation. RC.8 refreshes the documentation and screenshot gallery. Physical two-phone multiplayer and installed PWA testing remain pending.
+**v1.0.0 — Electric Edition.** RC.8 automated Node, browser and offline tests passed; Pages deployment and screenshot publication succeeded. The project owner confirmed physical gameplay works. The v1.0.0 release workflow requires successful automated checks and Pages deployment before creating the release. Physical installed PWA and exhaustive cross-network recovery testing remain unverified.
 
 [Changelog](CHANGELOG.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Report an issue](https://github.com/ManeeshNandan/MindMatch/issues)
 

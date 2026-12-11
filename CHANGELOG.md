@@ -88,3 +88,7 @@ README reorganized and genuine browser screenshot capture added to CI. No gamepl
 ## v1.0.0-rc.8
 
 Creative Electric Edition README, SVG banner and illustrated rules. Capture screenshots with the service worker enabled and publish verified PNG captures to the repository from trusted main-branch CI. RC.7 regression and browser jobs passed. No gameplay changes.
+
+## v1.0.0 — Electric Edition
+
+First stable gameplay release preparation; no gameplay logic changes from RC.8. RC.8 automated tests, Pages and gallery succeeded; owner confirmed physical gameplay. Release tagging is gated by successful v1.0.0 automated checks and deployment. Physical installed PWA and exhaustive network recovery are not separately verified.

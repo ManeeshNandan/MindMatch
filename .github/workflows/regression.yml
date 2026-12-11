@@ -75,3 +75,38 @@ jobs:
           fi
           git commit -m "docs: publish verified application screenshots"
           git push origin HEAD:refs/heads/main
+
+  release-v1:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, browser, publish-gallery]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Publish tested and deployed v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'MINDMATCH · V1.0.0</footer>' index.html || exit 0
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Stable release already exists; never overwrite."
+            exit 0
+          fi
+          status=""
+          for i in $(seq 1 40); do
+            status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=30" --jq '[.workflow_runs[] | select(.name == "pages build and deployment")][0].conclusion // ""')"
+            if [ "$status" = success ]; then break; fi
+            if [ "$status" = failure ] || [ "$status" = cancelled ]; then
+              echo "Pages deployment did not succeed."
+              exit 1
+            fi
+            sleep 15
+          done
+          test "$status" = success
+          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MindMatch v1.0.0 — Electric Edition" --notes-file RELEASE_NOTES.md
