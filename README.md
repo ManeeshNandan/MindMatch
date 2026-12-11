@@ -72,3 +72,7 @@ Mobile safe-area and form readability improvements, stricter message validation,
 ## v1.0.0-rc.4
 
 Correct the simulated DOM error-path fixture identified by RC.3 CI and assert the visible error text. Add Chromium and WebKit mobile viewport smoke tests for AI gameplay, theme switching, layout overflow and page exceptions. Browser tests deliberately block the external CDN and do not verify real WebRTC or PWA installation. Add `.nojekyll` for static Pages hosting; this does not guarantee resolution of the prior GitHub deployment-stage error. Physical device qualification remains pending.
+
+## v1.0.0-rc.5
+
+RC.4 core, AI and simulated online regression tests passed and Pages deployed successfully. Browser CI failed before running tests because Playwright 1.51.1 does not support the Ubuntu 26.04 runner. Pin CI to Ubuntu 24.04 and wait for the local HTTP server before launching browser checks. Browser and physical device qualification remain pending.
