@@ -1,0 +1,49 @@
+/* Electric edition — reference palette, with deeper blue for readable text. */
+:root{--electric:#0864E8;--neon:#F5FF00}
+:root[data-theme=electric]{color-scheme:light;--ink:#103e92;--muted:#244c86;--accent:#0864e8;--surface:#fff}
+[data-theme=electric] body{background:#f5ff00;color:var(--ink)}
+[data-theme=electric] main{max-width:560px}
+[data-theme=electric] header{border-color:#103e9233}
+[data-theme=electric] header strong{color:#103e92}
+[data-theme=electric] header strong span{color:#0864e8!important}
+[data-theme=electric] button{background:#e6ef03;color:#103e92;border:1px solid #103e9233;box-shadow:none}
+[data-theme=electric] button:focus-visible{outline:3px solid #103e92}
+[data-theme=electric] .primary{background:#0864e8;color:white;border:0;box-shadow:0 4px 0 #103e92;border-radius:16px}
+[data-theme=electric] .secondary{background:transparent;border:1px solid #103e9266}
+[data-theme=electric] .panel{background:#fff;border:2px solid #103e92;box-shadow:4px 4px 0 #103e92;border-radius:20px}
+[data-theme=electric] .slot{background:#edf3ff;border-color:#b6c8e9;color:#31588e;box-shadow:none}
+[data-theme=electric] .slot:after{color:#31588e}
+[data-theme=electric] .palette button{background:#fff;border:1px solid #103e9266;color:#103e92}
+[data-theme=electric] .palette button[aria-pressed=true]{background:#f5ff00;outline:3px solid #0864e8;outline-offset:-3px}
+[data-theme=electric] .turn-banner{background:#0864e8;color:#fff;border:2px solid #103e92;box-shadow:4px 4px 0 #103e92}
+[data-theme=electric] .turn-banner small{color:#fff}
+[data-theme=electric] .turn-banner.wait{background:#fff;color:#103e92;border-color:#103e92;box-shadow:none}
+[data-theme=electric] .turn-banner.wait small{color:#244c86}
+[data-theme=electric] .turn-track span{background:#fff;color:#103e92}
+[data-theme=electric] .turn-track .active{background:#0864e8;color:#fff}
+[data-theme=electric] .tag{color:#103e92}
+[data-theme=electric] #feedbackSettings{background:#fff;color:#103e92;border:2px solid #103e92}
+[data-theme=electric] .fx-option{border-color:#103e9233}
+[data-theme=electric] .fx-option input{accent-color:#0864e8}
+[data-theme=electric] input,[data-theme=electric] select{background:#fff;color:#103e92;border:1px solid #103e9266}
+.home-hero{position:relative;overflow:hidden;border-radius:24px;background:#0864e8;color:#fff;padding:24px 22px 20px;margin:8px 0 18px;min-height:220px;isolation:isolate}
+.home-hero h1{font-size:clamp(42px,11vw,64px);line-height:.94;letter-spacing:-3px;max-width:80%;margin:22px 0 12px}
+.home-hero p{color:white;max-width:75%;font-size:14px;margin-bottom:0}
+.home-hero .tag{color:#f5ff00;font-weight:800}
+.hero-art{position:absolute;right:-12px;top:14px;width:130px;height:190px;z-index:-1;transform:rotate(-16deg);display:grid;grid-template-columns:repeat(2,1fr);gap:8px;opacity:.95}
+.hero-art i{background:#f5ff00;border-radius:50%;width:58px;height:58px;box-shadow:inset -5px -7px 0 #0002}
+.hero-art i:nth-child(2n){background:transparent;border:3px solid #f5ff00}
+.home-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-modes button{margin:0;text-align:left;min-height:76px;padding:13px;line-height:1.25}
+.home-modes #onlineHome{grid-column:1/-1;min-height:88px}
+.home-modes button strong{display:block;font-size:18px}
+.home-modes button small{display:block;margin-top:5px;color:inherit;font-size:12px;opacity:.95}
+.home-rules{margin-top:16px;font-size:13px;line-height:1.5}
+.home-rules summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.room-options label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}
+.room-options select{padding:10px;min-height:44px;border-radius:10px;font:inherit;max-width:60%}
+.online-arena .panel br{display:none}.online-arena .panel strong{display:block;margin-bottom:9px}
+.online-arena .primary{min-height:50px}
+#pwa-status:has(> [hidden]:first-child):not(:has(> :not([hidden]))){display:none!important}
+[hidden]{display:none!important}
+@media(max-width:360px){.home-hero{padding:20px 16px}.hero-art{right:-35px}.home-hero h1{font-size:42px}.header-actions{gap:4px}.header-actions button{padding:8px;font-size:11px}}
