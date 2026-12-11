@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const bar=document.getElementById('pwa-status'),install=document.getElementById('install-app'),update=document.getElementById('update-app'),network=document.getElementById('network-state');let promptEvent=null,registration=null,reloading=false;
+const bar=document.getElementById('pwa-status'),install=document.getElementById('install-app'),update=document.getElementById('update-app'),network=document.getElementById('network-state');let promptEvent=null,registration=null,reloading=false,hadController=Boolean(navigator.serviceWorker?.controller);
 function status(){network.textContent=navigator.onLine?'':'Offline · AI and local play available after caching';network.hidden=navigator.onLine;}
 window.addEventListener('online',status);window.addEventListener('offline',status);status();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -11,5 +11,5 @@ if(!('serviceWorker'in navigator)||!window.isSecureContext)return;
 function showUpdate(){if(registration?.waiting&&navigator.serviceWorker.controller)update.hidden=false}
 navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{registration=r;showUpdate();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')showUpdate()})});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{network.hidden=false;network.textContent='Offline installation unavailable. Online browser play still works.'});
 update.onclick=()=>{if(!registration?.waiting)return;if(!confirm('Updating reloads the game and ends any active match. Update now?'))return;reloading=true;registration.waiting.postMessage({type:'APPLY_UPDATE'})};
-navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();else if(registration?.active){update.hidden=false;update.textContent='Reload for update';update.onclick=()=>{if(confirm('Reloading ends any active match. Continue?'))location.reload()}}});
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();else if(!hadController){hadController=true;return}else if(registration?.active){update.hidden=false;update.textContent='Reload for update';update.onclick=()=>{if(confirm('Reloading ends any active match. Continue?'))location.reload()}}});
 })();
