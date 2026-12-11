@@ -16,4 +16,10 @@ assert(wire.every(m=>!('own'in m)&&!('board'in m)&&!('remaining'in m)&&!('remove
 a.requestRematch();drain();b.requestRematch();drain();assert.equal(a.state().round,2);assert.equal(b.state().round,2);a.lock([0,0,0,0,0]);b.lock([1,1,1,1,1]);a.receive({type:'ready',round:2});b.receive({type:'ready',round:2});assert(b.state().myTurn);assert(!a.state().myTurn);
 a.receive({type:'ack',round:1,seq:1});assert.equal(a.state().stage,'play');
 b.submitGuess(0);drain();assert.equal(a.state().own.length,4);assert(a.state().myTurn);
+// Invalid local moves cannot generate messages.
+const before=wire.length;a.submitGuess(-1);a.submitGuess(4);a.submitGuess(1.5);assert.equal(wire.length,before);assert(a.state().myTurn);
+// Malformed remote messages close the session without changing the board.
+const original=a.state().own.join(',');a.receive([]);assert.equal(a.state().stage,'error');assert.equal(a.state().own.join(','),original);
+// A completed result is retained after connection loss.
+const c=player(),d=player();c.setup(true,[0],rules,transport(d));d.setup(false,[1],rules,transport(c));c.receive({type:'ready',round:1});d.receive({type:'ready',round:1});c.submitGuess(1);drain();assert.equal(c.state().seq,d.state().seq);c.fail('Disconnected');assert.equal(c.state().stage,'victory');assert.equal(c.state().score[0],1);
 console.log('Two-peer simulated protocol tests passed');
