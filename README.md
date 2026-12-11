@@ -64,3 +64,7 @@ Run `node tests/ai.test.cjs` and `node tests/regression.test.cjs`.
 ## v1.0.0-rc.2
 
 Simulated two-peer protocol regression coverage for alternating turns, repeated-color elimination, missing colors, pause guards, result synchronization, rematches, stale messages and privacy of transmitted messages. Closed connections are cleaned up, completed scores retained, and late acknowledgments ignored. Run `node tests/online.test.cjs`. This is a VM simulation, not real WebRTC testing.
+
+## v1.0.0-rc.3
+
+Mobile safe-area and form readability improvements, stricter message validation, terminal move sequence alignment, result recovery cleanup, and no-referrer policy. Expanded simulated protocol tests and a manual release qualification checklist in `RELEASE_CHECKLIST.md`. Peer-trusting architecture remains unchanged.
