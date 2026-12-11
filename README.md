@@ -4,7 +4,7 @@ A hidden-information, two-player color strategy game.
 
 [Play on GitHub Pages](https://maneeshnandan.github.io/MindMatch/)
 
-## Online private rooms (v0.4.0)
+## Online private rooms (v0.5.0)
 
 1. Open the game and select **Play online · Private room**.
 2. Create a private room and share the invitation link with your partner.
@@ -30,3 +30,7 @@ Local pass-and-play and random-guess AI remain available. Local privacy is visua
 ## Candy Arcade — v0.4.0
 
 Responsive arcade theme, numbered candy slots, compact online arena, session score display, and private own-board elimination animations with reduced-motion support. The opponent receives no elimination count or guess-success feedback. A connection timeout also applies when the host is accepting a partner.
+
+## v0.5.0 — Feedback
+
+Local Web Audio cues for online turns, selections, connection, own candy losses and match results; optional device vibration; reduced-motion-aware victory confetti. Settings persist locally. Audio may require a user gesture, and vibration is not supported on every browser (including many iOS browsers). No sound or haptic event communicates opponent progress. Actual device testing is pending.
