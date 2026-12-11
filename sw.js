@@ -1,4 +1,4 @@
-const CACHE='mindmatch-v1.0.0-rc.3';
+const CACHE='mindmatch-v1.0.0-rc.4';
 const BASE=new URL('./',self.location.href);
 const ASSETS=['./','index.html','arcade.css?v=0.5.0','feedback.js?v=0.5.0','ai.js?v=0.7.0','online.js?v=1.0.0-rc.3','electric.css?v=1.0.0-rc.3','theme.js?v=0.9.1','pwa.js?v=1.0.0-rc.1','manifest.webmanifest','icon.svg','icon-maskable.svg'];
 const URLS=new Set(ASSETS.map(x=>new URL(x,BASE).href));
