@@ -47,3 +47,6 @@
 #pwa-status:has(> [hidden]:first-child):not(:has(> :not([hidden]))){display:none!important}
 [hidden]{display:none!important}
 @media(max-width:360px){.home-hero{padding:20px 16px}.hero-art{right:-35px}.home-hero h1{font-size:42px}.header-actions{gap:4px}.header-actions button{padding:8px;font-size:11px}}
+
+/* RC.3: small-screen readability and accessible controls */
+#roomInput,select{font-size:16px!important}main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.home-hero h1{overflow-wrap:normal;max-width:100%;position:relative}.home-hero p{position:relative}.hero-art{opacity:.45}.palette button{min-width:0;overflow-wrap:anywhere}.online-arena .palette button:disabled{opacity:.68}.online-arena .primary:disabled{box-shadow:none}.room-options label{flex-wrap:wrap}.room-options select{max-width:100%}#feedbackSettings{max-height:85dvh;overflow:auto}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #0864e8;outline-offset:3px}[data-theme=dark] button:focus-visible,[data-theme=dark] select:focus-visible,[data-theme=dark] input:focus-visible{outline-color:#c9a8ff}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.home-modes button strong{font-size:16px}.online-arena .palette button{min-height:48px}}
