@@ -4,12 +4,12 @@ A hidden-information, two-player color strategy game.
 
 [Play on GitHub Pages](https://maneeshnandan.github.io/MindMatch/)
 
-## Online private rooms (v0.7.0)
+## Online private rooms (v0.8.0)
 
 1. Open the game and select **Play online · Private room**.
 2. Create a private room and share the invitation link with your partner.
 3. Your partner opens the link on their own device.
-4. Both players arrange ten candies and lock their boards.
+4. Both players arrange the configured number of candies and lock their boards.
 5. The room creator takes the first turn of the first round; subsequent rounds alternate the starting player. Both players can accept an online rematch in the same room.
 
 Players can use separate devices and networks. Keep the invitation private.
@@ -42,3 +42,7 @@ Pause the match during transient ICE disconnections, preserve the local board an
 ## v0.7.0 — Blind AI opponents
 
 Choose Easy, Normal, Hard or Expert in solo practice. The strategy module receives no player arrangement, removal count or hit/miss feedback. Difficulty presets vary defensive structure and blind guessing schedule; relative difficulty is not guaranteed against every player strategy. Run `node tests/ai.test.cjs` for strategy checks. Online protocol unchanged.
+
+## v0.8.0 — Custom private rooms
+
+Host selects 5, 10, 15 or 20 candies, 4, 6, 8 or 10 available colors (first N colors of the standard palette), and unlimited rounds, best of three or best of five. The configuration handshake validates the rules before setup. Both devices must use v0.8.0 or later with compatible protocol. Local and AI modes retain ten candies and ten colors. Turn timers are deferred because network pause and clock synchronization need additional validation. Two-device testing remains pending.
