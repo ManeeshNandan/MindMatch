@@ -1,6 +1,6 @@
-const CACHE='mindmatch-v1.0.0-rc.1';
+const CACHE='mindmatch-v1.0.0-rc.2';
 const BASE=new URL('./',self.location.href);
-const ASSETS=['./','index.html','arcade.css?v=0.5.0','feedback.js?v=0.5.0','ai.js?v=0.7.0','online.js?v=1.0.0-rc.1','electric.css?v=0.9.1','theme.js?v=0.9.1','pwa.js?v=1.0.0-rc.1','manifest.webmanifest','icon.svg','icon-maskable.svg'];
+const ASSETS=['./','index.html','arcade.css?v=0.5.0','feedback.js?v=0.5.0','ai.js?v=0.7.0','online.js?v=1.0.0-rc.2','electric.css?v=0.9.1','theme.js?v=0.9.1','pwa.js?v=1.0.0-rc.1','manifest.webmanifest','icon.svg','icon-maskable.svg'];
 const URLS=new Set(ASSETS.map(x=>new URL(x,BASE).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(x=>new Request(new URL(x,BASE),{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mindmatch-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
