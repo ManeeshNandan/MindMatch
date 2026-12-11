@@ -1,0 +1,14 @@
+/* Local-only feedback. No network messages or remote-board information. */
+(()=>{"use strict";
+let prefs={sound:true,haptic:true},ctx=null;
+try{const p=JSON.parse(localStorage.getItem("mindmatch-feedback")||"null");if(p){for(const k of Object.keys(prefs))if(typeof p[k]==="boolean")prefs[k]=p[k]}}catch{}
+const tunes={tap:[[440,0,.06]],turn:[[523,0,.12],[784,.13,.16]],sent:[[392,0,.09]],loss:[[320,0,.1],[180,.11,.13]],win:[[523,0,.15],[659,.16,.15],[784,.32,.2],[1047,.53,.3]],defeat:[[392,0,.18],[262,.2,.28]],ready:[[587,0,.1],[880,.12,.14]]};
+function unlock(){if(!prefs.sound)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx||=new A();if(ctx.state==="suspended")ctx.resume().catch(()=>{})}catch{}}
+document.addEventListener("pointerdown",unlock,{passive:true});document.addEventListener("keydown",unlock);
+function play(type){if(prefs.sound&&ctx?.state==="running"){try{const now=ctx.currentTime;for(const [f,d,len] of tunes[type]||[]){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=f;gain.gain.setValueAtTime(.0001,now+d);gain.gain.exponentialRampToValueAtTime(.075,now+d+.015);gain.gain.exponentialRampToValueAtTime(.0001,now+d+len);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+d);osc.stop(now+d+len+.01)}}catch{}}
+if(prefs.haptic&&navigator.vibrate){try{navigator.vibrate(({tap:12,turn:[45,45,45],sent:20,loss:[30,30,60],win:[70,40,70,40,100],defeat:100,ready:35})[type]||0)}catch{}}}
+function celebrate(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const layer=document.createElement("div");layer.className="celebration";layer.setAttribute("aria-hidden","true");for(let i=0;i<24;i++){const bit=document.createElement("i");bit.style.setProperty("--x",((i*73)%100)+"%");bit.style.setProperty("--d",(i%7)*.055+"s");bit.style.setProperty("--h",(i*57)%360);layer.append(bit)}document.body.append(layer);setTimeout(()=>layer.remove(),1800)}
+function settings(){const dialog=document.getElementById("feedbackSettings");for(const k of Object.keys(prefs)){const el=document.getElementById("fx-"+k);el.checked=prefs[k];el.onchange=()=>{prefs[k]=el.checked;try{localStorage.setItem("mindmatch-feedback",JSON.stringify(prefs))}catch{}if(k==="sound"&&prefs.sound)unlock()}}document.getElementById("fx-support").textContent=navigator.vibrate?"Vibration depends on your device.":"Vibration is unavailable in this browser.";if(!dialog.open)dialog.showModal()}
+document.getElementById("settings").addEventListener("click",settings);document.getElementById("fx-test").addEventListener("click",()=>{unlock();play("turn")});document.getElementById("fx-close").addEventListener("click",()=>document.getElementById("feedbackSettings").close());
+window.MindFX={play,celebrate};
+})();
