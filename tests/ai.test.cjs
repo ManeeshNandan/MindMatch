@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {create,levels}=require('../ai.js');let state=1234567;const rng=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+for(const level of levels){const bot=create(level,rng);for(let j=0;j<100;j++){const board=bot.defense();assert.equal(board.length,10);assert(board.every(x=>Number.isInteger(x)&&x>=0&&x<10));}for(let j=0;j<1000;j++){const c=bot.guess();assert(Number.isInteger(c)&&c>=0&&c<10);}}
+const normal=create('normal',rng);assert.equal(new Set(Array.from({length:10},()=>normal.guess())).size,10);
+const hard=create('hard',rng);const guesses=Array.from({length:20},()=>hard.guess());assert.equal(new Set(guesses).size,10);for(let i=0;i<20;i+=2)assert.equal(guesses[i],guesses[i+1]);assert.throws(()=>create('invalid'));console.log('AI strategy tests passed');
