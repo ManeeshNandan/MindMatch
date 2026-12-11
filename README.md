@@ -50,3 +50,7 @@ Host selects 5, 10, 15 or 20 candies, 4, 6, 8 or 10 available colors (first N co
 ## v0.9.0 — Progressive web app
 
 Install from a compatible browser or add to the home screen. The service worker caches the local app shell and AI assets after a successful first online visit. Offline AI and local play are supported by design; online rooms still require internet and the external PeerJS service. Updates are offered without deliberately reloading an active match; accepting an update reloads the page. SVG icons are supplied; exact installability and icon appearance vary by browser. Actual offline and installation testing remains pending.
+
+## v0.9.1 — Electric Edition
+
+Default neon yellow (#F5FF00) and cobalt blue (#0864E8) visual theme, deeper blue for text contrast, redesigned home screen with online play first, compact arena and room controls. Switch to Midnight Arcade in Settings; preference is stored locally. Original candy colors and multiplayer protocol are unchanged. Apply the PWA update when no match is active.
