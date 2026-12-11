@@ -84,3 +84,7 @@ Add an offline browser qualification test that installs the service worker, wait
 ## v1.0.0-rc.7
 
 README reorganized and genuine browser screenshot capture added to CI. No gameplay changes.
+
+## v1.0.0-rc.8
+
+Creative Electric Edition README, SVG banner and illustrated rules. Capture screenshots with the service worker enabled and publish verified PNG captures to the repository from trusted main-branch CI. RC.7 regression and browser jobs passed. No gameplay changes.

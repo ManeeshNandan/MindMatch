@@ -1,49 +1,89 @@
-# MindMatch
+<div align="center">
 
-**Ten candies. Two minds. One winner.**
+<img src="docs/electric-banner.svg" alt="MindMatch — Electric Edition" width="100%">
 
-A mobile-first hidden-information color duel. Challenge a friend in a private online room from separate devices, or practice against an AI opponent.
+[![Play now](https://img.shields.io/badge/PLAY_NOW-0864E8?style=for-the-badge&logo=gamepad&logoColor=F5FF00)](https://maneeshnandan.github.io/MindMatch/)
+[![Regression checks](https://github.com/ManeeshNandan/MindMatch/actions/workflows/regression.yml/badge.svg)](https://github.com/ManeeshNandan/MindMatch/actions/workflows/regression.yml)
+![Version](https://img.shields.io/badge/version-1.0.0--rc.8-103E92)
 
-[**Play MindMatch**](https://maneeshnandan.github.io/MindMatch/) · [Build status](https://github.com/ManeeshNandan/MindMatch/actions) · [Release checklist](RELEASE_CHECKLIST.md)
+**A private color duel. Read the pattern. Trust your instinct. Outsmart your partner.**
 
-## Game modes
+[Play online](https://maneeshnandan.github.io/MindMatch/) · [How to play](#the-rules) · [Screenshots](#inside-mindmatch) · [Install](#install-on-your-phone) · [Development](#run-locally)
 
-| Mode | Description |
-| --- | --- |
-| Private online duel | Invite a partner on another phone or network |
-| Solo practice | Four blind AI strategies |
-| Local duel | Pass and play on one device |
-| Match series | Unlimited rounds, best of three or best of five |
+</div>
 
-## How to play
+## Why MindMatch?
 
-1. Create a private room and share its invitation link.
-2. Both players secretly arrange their candies and lock their boards.
-3. Take turns choosing one color. The last matching candy and all candies after it are removed from the opponent's board. A missing color changes nothing.
-4. You see only your own remaining candies, never the opponent's removal count or hit/miss result.
-5. The first player to empty the opponent's board wins.
+A mobile-first strategy game where neither player knows the other's arrangement, remaining candy count or guess success. Play with a friend on another phone, even from another location, or sharpen your strategy against a blind AI opponent.
 
-Example: red, yellow, red, orange → guess red → red, yellow remain. Guess red again on a later turn to win.
+| **Private duel** | **Solo practice** | **Local duel** |
+| :--- | :--- | :--- |
+| Invite a partner via a private room link. | Four difficulty presets; no opponent board inspection. | Pass and play on one device. |
+| **Custom rooms** | **Match series** | **Two appearances** |
+| 5, 10, 15 or 20 candies; 4, 6, 8 or 10 colors. | Unlimited rounds, best of three or best of five. | Electric Yellow and Cobalt Blue, or Midnight Arcade. |
 
-## Electric Edition
+## Inside MindMatch
 
-Neon yellow `#F5FF00` and cobalt blue `#0864E8` are the default appearance. Choose Midnight Arcade under Settings → Appearance. Your preference stays on your device.
+Actual mobile viewport captures from the running application, generated in Chromium. The latest verified gallery is published to this repository by the successful regression workflow.
 
-## Screenshots
+<div align="center">
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/01-home.png" width="250" alt="Electric Edition home screen"><br><b>01 · Home</b></td>
+<td align="center"><img src="docs/screenshots/02-room-settings.png" width="250" alt="Private room settings"><br><b>02 · Private rooms</b></td>
+<td align="center"><img src="docs/screenshots/03-secret-setup.png" width="250" alt="Secret candy arrangement"><br><b>03 · Secret setup</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/04-gameplay.png" width="250" alt="Electric gameplay arena"><br><b>04 · Your turn</b></td>
+<td align="center"><img src="docs/screenshots/05-midnight.png" width="250" alt="Midnight Arcade gameplay"><br><b>05 · Midnight Arcade</b></td>
+<td align="center"><img src="icon.svg" width="150" alt="MindMatch app icon"><br><b>Installable web app</b></td>
+</tr>
+</table>
+</div>
 
-The regression workflow captures actual Chromium screenshots of the home screen, room configuration, solo setup, gameplay and Midnight theme. Download the **mindmatch-screenshots** artifact from a successful [Actions run](https://github.com/ManeeshNandan/MindMatch/actions). No mockup is presented as a verified screenshot.
+If the gallery is being refreshed, download the **mindmatch-screenshots** artifact from [GitHub Actions](https://github.com/ManeeshNandan/MindMatch/actions). [Previous verified RC.7 captures](https://github.com/ManeeshNandan/MindMatch/actions/runs/48855435109).
 
-## Installation
+## The rules
 
-Open the live game in your mobile browser. Use Install app or Add to Home Screen if supported. AI and local play are designed to work offline after the first successful cache installation; online rooms need internet access.
+1. Create a room, share its private link and independently arrange your candies.
+2. Lock your board. Take turns guessing any available color.
+3. Remove the opponent's **last matching candy and everything after it**. A missing color changes nothing.
+4. Your opponent's arrangement and progress stay hidden. The first player to empty the opposing board wins.
+
+<img src="docs/how-to-play.svg" width="100%" alt="Illustrated example of the last matching candy elimination rule">
+
+Unlimited repeats are allowed. Even a board made entirely of one color is valid.
+
+## Install on your phone
+
+- **iPhone:** open in Safari → Share → Add to Home Screen.
+- **Android:** open in a compatible browser → Install app or Add to Home Screen.
+- **Desktop:** use a compatible browser's installation option when available.
+
+After successful initial caching, AI and local gameplay can work offline. Online rooms require internet access. App updates are offered with confirmation so you can avoid interrupting a live match.
+
+## Behind the game
+
+```mermaid
+flowchart LR
+    A[Player A device] <-->|WebRTC data channel| B[Player B device]
+    A -. signaling .-> S[PeerJS service]
+    B -. signaling .-> S
+```
+
+Static HTML, CSS and JavaScript; GitHub Pages; PeerJS 1.5.5; WebRTC; Service Worker and Web Audio. Each peer holds its own secret board. The protocol sends readiness, guesses, acknowledgments and outcomes, not secret board contents or elimination counts.
+
+Room invitations are bearer links, not authenticated identities. The peer-trusting design is not cheat-proof. External signaling and CDN availability affect connectivity. There is no TURN relay or server-side recovery, and a permanently closed connection or page refresh ends the match.
 
 ## Run locally
 
 ```sh
+git clone https://github.com/ManeeshNandan/MindMatch.git
+cd MindMatch
 python3 -m http.server 8765
 ```
 
-Open http://localhost:8765.
+Open http://localhost:8765 in your browser.
 
 ```sh
 node tests/ai.test.cjs
@@ -51,12 +91,18 @@ node tests/regression.test.cjs
 node tests/online.test.cjs
 ```
 
-Browser qualification uses Playwright 1.51.1, Chromium and WebKit. See the regression workflow for setup.
-
-## Architecture and privacy
-
-Static HTML, CSS and JavaScript; GitHub Pages hosting; PeerJS 1.5.5 and WebRTC data channels. Each device holds its own secret board. The protocol sends guesses, readiness, acknowledgments and final outcomes, not board contents or elimination counts. Room links are bearer invitations, not authenticated identities. The protocol trusts peers and is not cheat-proof. No TURN relay or server-side session recovery is configured; permanently closed channels and reloads end the session. External signaling and CDN availability affect online play.
+The CI workflow also runs Chromium and WebKit mobile smoke tests, offline Chromium gameplay and screenshot capture.
 
 ## Release status
 
-**v1.0.0-rc.7** — RC.5 Chromium/WebKit and Node tests passed; RC.6 Node checks passed and Pages deployed. Offline qualification and physical two-phone testing remain pending. See [change history](CHANGELOG.md) and [release checklist](RELEASE_CHECKLIST.md).
+**v1.0.0-rc.8** — RC.7 Node and browser jobs passed, including offline qualification and screenshot generation. RC.8 refreshes the documentation and screenshot gallery. Physical two-phone multiplayer and installed PWA testing remain pending.
+
+[Changelog](CHANGELOG.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Report an issue](https://github.com/ManeeshNandan/MindMatch/issues)
+
+<div align="center">
+
+**Ten candies. Two minds. One winner.**
+
+[Start a duel ↗](https://maneeshnandan.github.io/MindMatch/)
+
+</div>

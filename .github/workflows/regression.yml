@@ -38,3 +38,40 @@ jobs:
           name: mindmatch-screenshots
           path: screenshots/*.png
           if-no-files-found: error
+
+  publish-gallery:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, browser]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mindmatch-screenshots
+          path: docs/screenshots
+      - name: Publish verified application captures
+        shell: bash
+        run: |
+          set -euo pipefail
+          for shot in 01-home 02-room-settings 03-secret-setup 04-gameplay 05-midnight; do
+            test -s "docs/screenshots/$shot.png"
+          done
+          current="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "Main advanced; skip outdated gallery."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/*.png
+          if git diff --cached --quiet; then
+            echo "Gallery already current."
+            exit 0
+          fi
+          git commit -m "docs: publish verified application screenshots"
+          git push origin HEAD:refs/heads/main
