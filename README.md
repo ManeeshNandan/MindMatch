@@ -68,3 +68,7 @@ Simulated two-peer protocol regression coverage for alternating turns, repeated-
 ## v1.0.0-rc.3
 
 Mobile safe-area and form readability improvements, stricter message validation, terminal move sequence alignment, result recovery cleanup, and no-referrer policy. Expanded simulated protocol tests and a manual release qualification checklist in `RELEASE_CHECKLIST.md`. Peer-trusting architecture remains unchanged.
+
+## v1.0.0-rc.4
+
+Correct the simulated DOM error-path fixture identified by RC.3 CI and assert the visible error text. Add Chromium and WebKit mobile viewport smoke tests for AI gameplay, theme switching, layout overflow and page exceptions. Browser tests deliberately block the external CDN and do not verify real WebRTC or PWA installation. Add `.nojekyll` for static Pages hosting; this does not guarantee resolution of the prior GitHub deployment-stage error. Physical device qualification remains pending.
